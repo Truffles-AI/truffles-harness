@@ -44,7 +44,8 @@ Truffles does not translate temperature, token limits, retry settings or timeout
 into a fabricated universal schema. Use the integration's native parameter names.
 For example, Anthropic uses `max_tokens`, while Gemini exposes
 `max_output_tokens`. Passing unsupported settings can raise native validation or
-API errors. Constructor defaults are inherited from the installed integration.
+API errors: Claude Sonnet 5.5, for instance, rejects `temperature`, `top_p`, `top_k`
+and forced tool choice. Constructor defaults are inherited from the installed integration.
 
 OpenAI-compatible servers can use a configured `ChatOpenAI` or
 `chat_model("openai:your-model", base_url="https://your-server/v1", api_key="...")`.

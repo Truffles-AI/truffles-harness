@@ -5,7 +5,7 @@
 ```python
 from truffles import agent
 bot = agent(
-    "openai:gpt-4.1-mini",
+    "anthropic:claude-sonnet-5-5",
     instructions="You are a careful research assistant.",
     name="researcher",
     max_model_calls=10,
@@ -74,14 +74,13 @@ application-specific retry or error-handling policies.
 
 ```python
 from pydantic import BaseModel
-from langchain.agents.structured_output import ToolStrategy
 from truffles import agent
 
 class Classification(BaseModel):
     category: str
     confidence: float
 
-classifier = agent("openai:gpt-4.1-mini", response_format=ToolStrategy(Classification))
+classifier = agent("anthropic:claude-sonnet-5-5", response_format=Classification)
 result = classifier.run("Classify: the shipment arrived damaged.")
 print(result.structured.category)
 ```
@@ -89,8 +88,9 @@ print(result.structured.category)
 Passing the schema itself allows native strategy selection. An explicit
 `ToolStrategy` requests function-based structured output; `ProviderStrategy`
 requests a native provider schema. Availability depends on the model and endpoint.
-Validation retries also consume the model-call budget. Perplexity's Responses
-adapter rejects forced `tool_choice`; do not assume every strategy works there.
+Validation retries also consume the model-call budget. `ToolStrategy` forces
+`tool_choice`, which Claude Sonnet 5.5 and Perplexity's Responses adapter reject;
+do not assume every strategy works there.
 
 ## Execution bounds
 

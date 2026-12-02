@@ -104,7 +104,7 @@ snapshot of the ingested corpus; mutating only the vector store leaves BM25 stal
 from truffles import MultiQueryRetriever, chat_model, rag
 expanded = MultiQueryRetriever(
     retriever=knowledge.retriever,
-    generator=chat_model("openai:gpt-4.1-mini"),
+    generator=chat_model("anthropic:claude-sonnet-5-5"),
     max_queries=3,
     k=8,
 )
@@ -126,7 +126,7 @@ filters should enforce access policy before documents reach a remote reranker.
 ## Generation and citations
 
 ```python
-answer = knowledge.ask("What is the policy?", model="openai:gpt-4.1-mini")
+answer = knowledge.ask("What is the policy?", model="anthropic:claude-sonnet-5-5")
 print(answer.text)
 for document in answer.sources:
     print(document.metadata)

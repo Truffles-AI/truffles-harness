@@ -8,7 +8,7 @@ Attach it using the existing native callback configuration:
 from truffles import Observer, agent
 
 observer = Observer()
-bot = agent("openai:gpt-4.1-mini")
+bot = agent("anthropic:claude-sonnet-5-5")
 result = bot.run("Explain RAG.", config={"callbacks": [observer]})
 print(observer.summary())
 for span in observer.spans:

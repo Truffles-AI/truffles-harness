@@ -51,6 +51,11 @@ class Intelligence:
                 "max_retries": 0,
             }
         )
+        if model is None and settings.model.partition(":")[0].strip().lower() == "anthropic":
+            # Claude rejects a non-default temperature and counts thinking toward max_tokens,
+            # so bound the call with low effort instead of a small token cap.
+            del options["temperature"]
+            options.update(max_tokens=16000, output_config={"effort": "low"})
         if settings.base_url and model is None:
             options["base_url"] = settings.base_url
         self.router = agent(

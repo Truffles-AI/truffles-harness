@@ -5,12 +5,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlparse
 
+DEFAULT_MODEL = "anthropic:claude-sonnet-5-5"
+# A provider's own key variable is the fallback when PFM_MODEL_API_KEY is unset.
+PROVIDER_KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"}
+
 
 @dataclass(frozen=True)
 class Settings:
     mode: str = "demo"
     database: str = ".pfm/pfm.sqlite3"
-    model: str = "openai:gpt-4.1-mini"
+    model: str = DEFAULT_MODEL
     model_timeout: float = 12.0
     base_url: str | None = None
     api_key: str | None = field(default=None, repr=False)
@@ -44,13 +48,16 @@ class Settings:
     @classmethod
     def from_env(cls):
         key_file = os.getenv("PFM_JWT_PUBLIC_KEY_FILE")
+        model = os.getenv("PFM_MODEL", DEFAULT_MODEL)
+        provider_key = PROVIDER_KEYS.get(model.partition(":")[0].strip().lower())
         return cls(
             mode=os.getenv("PFM_MODE", "demo"),
             database=os.getenv("PFM_DATABASE", ".pfm/pfm.sqlite3"),
-            model=os.getenv("PFM_MODEL", "openai:gpt-4.1-mini"),
+            model=model,
             model_timeout=float(os.getenv("PFM_MODEL_TIMEOUT", "12")),
             base_url=os.getenv("PFM_MODEL_BASE_URL"),
-            api_key=os.getenv("PFM_MODEL_API_KEY") or os.getenv("OPENAI_API_KEY"),
+            api_key=os.getenv("PFM_MODEL_API_KEY")
+            or (os.getenv(provider_key) if provider_key else None),
             jwt_public_key=Path(key_file).read_text() if key_file else "",
             jwt_issuer=os.getenv("PFM_JWT_ISSUER", ""),
             jwt_audience=os.getenv("PFM_JWT_AUDIENCE", "truffles-pfm"),

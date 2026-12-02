@@ -24,7 +24,9 @@ The AI implementation uses the same Truffles entry points throughout:
 ```python
 from truffles import agent, speech_model
 
-router = agent("openai:gpt-4.1-mini", kind="chat", instructions="Return a bounded intent JSON.")
+router = agent(
+    "anthropic:claude-sonnet-5-5", kind="chat", instructions="Return a bounded intent JSON."
+)
 speech = speech_model("openai")
 ```
 
