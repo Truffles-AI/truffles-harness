@@ -96,13 +96,13 @@ credentials as usual:
 from truffles import agent, evaluate, EvalCase, llm_judge
 
 judge = llm_judge(
-    "openai:gpt-4.1-mini",
+    "anthropic:claude-sonnet-5-5",
     rubric="Score whether the answer is correct and supported by the provided sources.",
     threshold=0.8,
-    model_options={"temperature": 0, "timeout": 20, "max_retries": 0},
+    model_options={"timeout": 20, "max_retries": 0},
 )
 report = evaluate(
-    agent("openai:gpt-4.1-mini"),
+    agent("anthropic:claude-sonnet-5-5"),
     [EvalCase("What is 6 times 7?", "42", id="arithmetic")],
     evaluators={"correctness": judge},
 )

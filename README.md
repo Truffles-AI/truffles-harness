@@ -7,7 +7,7 @@ setup while keeping their native APIs accessible.
 
 ```python
 from truffles import agent
-answer = agent("openai:gpt-4.1-mini").run("Explain RAG in one sentence.")
+answer = agent("anthropic:claude-sonnet-5-5").run("Explain RAG in one sentence.")
 print(answer.text)
 ```
 
@@ -23,10 +23,10 @@ assume an unrelated package named `truffles` on a package registry is this libra
 Install the released wheel directly, without cloning the repository:
 
 ```bash
-python -m pip install 'truffles[openai] @ https://github.com/Truffles-AI/truffles-harness/releases/download/v0.3.0/truffles-0.3.0-py3-none-any.whl'
+python -m pip install 'truffles[anthropic] @ https://github.com/Truffles-AI/truffles-harness/releases/download/v0.3.0/truffles-0.3.0-py3-none-any.whl'
 ```
 
-Replace `[openai]` with the extras you need, or omit it for the core library.
+Replace `[anthropic]` with the extras you need, or omit it for the core library.
 Alternatively, clone the public repository for an editable installation:
 
 ```bash
@@ -34,12 +34,12 @@ git clone https://github.com/Truffles-AI/truffles-harness.git
 cd truffles-harness
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[openai]'
-export OPENAI_API_KEY='your-key'
+python -m pip install -e '.[anthropic]'
+export ANTHROPIC_API_KEY='your-key'
 ```
 
 On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell and set the
-key using `$env:OPENAI_API_KEY = 'your-key'`. Credentials belong in your environment
+key using `$env:ANTHROPIC_API_KEY = 'your-key'`. Credentials belong in your environment
 or secret manager. Truffles does not load `.env` files automatically.
 
 Choose only the integrations you need:
@@ -64,7 +64,7 @@ def multiply(a: int, b: int) -> int:
     """Multiply two integers."""
     return a * b
 
-bot = agent("openai:gpt-4.1-mini", tools=[multiply], max_model_calls=5)
+bot = agent("anthropic:claude-sonnet-5-5", tools=[multiply], max_model_calls=5)
 print(bot.run("What is 17 times 23?").text)
 ```
 
@@ -79,7 +79,7 @@ across calls to reuse their provider clients. See [agents](docs/agents.md) and
 ```python
 from truffles import rag
 knowledge = rag(["Support is available Monday to Friday, 09:00–18:00 IST."])
-answer = knowledge.ask("When is support available?", model="openai:gpt-4.1-mini")
+answer = knowledge.ask("When is support available?", model="anthropic:claude-sonnet-5-5")
 print(answer.text)
 print(answer.sources)
 ```
@@ -108,8 +108,8 @@ MMR, score thresholds, multi-query retrieval and pluggable reranking. Pass
 
 ```python
 from truffles import agent, sequence
-writer = agent("openai:gpt-4.1-mini", instructions="Write a concise draft.")
-editor = agent("openai:gpt-4.1-mini", instructions="Improve the supplied draft.")
+writer = agent("anthropic:claude-sonnet-5-5", instructions="Write a concise draft.")
+editor = agent("anthropic:claude-sonnet-5-5", instructions="Improve the supplied draft.")
 pipeline = sequence(writer, editor)
 print(pipeline.invoke("Explain embeddings to a beginner."))
 ```
@@ -215,7 +215,7 @@ observed token usage and errors; saved reports omit outputs by default.
 from truffles import Observer, agent
 
 observer = Observer()
-bot = agent("openai:gpt-4.1-mini")
+bot = agent("anthropic:claude-sonnet-5-5")
 bot.run("Explain RAG.", config={"callbacks": [observer]})
 print(observer.summary())
 ```
@@ -239,7 +239,8 @@ uv run --project apps/pfm truffles-pfm
 ```
 
 Open **http://127.0.0.1:8765**. Without a key, the UI labels its local fallback.
-Set `OPENAI_API_KEY` for live inference and `PFM_AUDIO_ENABLED=1` for voice.
+Set `ANTHROPIC_API_KEY` for live inference. Voice needs `PFM_AUDIO_ENABLED=1` and
+`OPENAI_API_KEY`.
 See [configuration](apps/pfm/docs/configuration.md) for self-hosted models.
 
 [Watch/download the two-minute demo](apps/pfm/artifacts/truffles-pfm-demo.mp4) ·

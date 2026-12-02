@@ -53,9 +53,9 @@ can be the selector if its output is parsed into a valid key.
 
 ```python
 from truffles import agent, supervisor
-researcher = agent("openai:gpt-4.1-mini", instructions="Research the supplied topic.")
-editor = agent("anthropic:claude-sonnet-4-6", instructions="Edit the supplied draft.")
-team = supervisor("openai:gpt-4.1-mini", {"research": researcher, "edit": editor},
+researcher = agent("anthropic:claude-sonnet-5-5", instructions="Research the supplied topic.")
+editor = agent("openai:gpt-4.1-mini", instructions="Edit the supplied draft.")
+team = supervisor("anthropic:claude-sonnet-5-5", {"research": researcher, "edit": editor},
                   max_model_calls=8)
 print(team.run("Draft a short guide to vector search.").text)
 ```

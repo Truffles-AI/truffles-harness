@@ -39,7 +39,7 @@ def _load(module: str, name: str, extra: str):
 def _parse(spec: str) -> tuple[str, str]:
     provider, sep, model = spec.partition(":")
     if not sep or not provider.strip() or not model.strip():
-        raise ValueError("Use 'provider:model', for example 'openai:gpt-4.1-mini'.")
+        raise ValueError("Use 'provider:model', for example 'anthropic:claude-sonnet-5-5'.")
     provider = provider.lower().strip()
     return _ALIASES.get(provider, provider), model
 

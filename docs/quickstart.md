@@ -7,7 +7,7 @@ Python 3.11 or later is required. Python 3.12 is the primary development environ
 ```bash
 python -m pip install -e .
 # Choose only the integrations you need:
-python -m pip install -e '.[openai,qdrant]'
+python -m pip install -e '.[anthropic,qdrant]'
 # Or install all six named chat providers:
 python -m pip install -e '.[providers]'
 ```
@@ -44,12 +44,12 @@ Set the provider's environment variable in your own shell. Truffles does not rea
 `.env` files automatically or save keys.
 
 ```bash
-export OPENAI_API_KEY='your-key'
+export ANTHROPIC_API_KEY='your-key'
 ```
 
 ```python
 from truffles import agent
-bot = agent("openai:gpt-4.1-mini", instructions="Answer briefly.")
+bot = agent("anthropic:claude-sonnet-5-5", instructions="Answer briefly.")
 print(bot.run("What is RAG?").text)
 ```
 
@@ -66,7 +66,7 @@ def multiply(a: int, b: int) -> int:
     """Multiply two integers."""
     return a * b
 
-bot = agent("openai:gpt-4.1-mini", tools=[multiply], max_model_calls=5)
+bot = agent("anthropic:claude-sonnet-5-5", tools=[multiply], max_model_calls=5)
 result = bot.run("What is 17 times 23?")
 print(result.text)
 ```
@@ -86,7 +86,7 @@ print(knowledge.retrieve("office opens")[0].page_content)
 This retrieval call is fully local. To generate an answer:
 
 ```python
-answer = knowledge.ask("When does the office open?", model="openai:gpt-4.1-mini")
+answer = knowledge.ask("When does the office open?", model="anthropic:claude-sonnet-5-5")
 print(answer.text)
 print(answer.sources)
 ```
@@ -98,8 +98,8 @@ For guaranteed retrieval before generation, use `knowledge.ask` as above.
 
 ```python
 from truffles import agent, sequence
-writer = agent("openai:gpt-4.1-mini", instructions="Write a concise draft.")
-editor = agent("openai:gpt-4.1-mini", instructions="Edit the supplied draft.")
+writer = agent("anthropic:claude-sonnet-5-5", instructions="Write a concise draft.")
+editor = agent("anthropic:claude-sonnet-5-5", instructions="Edit the supplied draft.")
 pipeline = sequence(writer, editor)
 print(pipeline.invoke("Explain embeddings to a beginner."))
 ```

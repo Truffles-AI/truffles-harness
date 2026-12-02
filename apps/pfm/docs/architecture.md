@@ -10,7 +10,7 @@ flowchart LR
   Repo --> SQLite[SQLite reference adapter]
   Service --> AI[Intelligence port]
   AI --> Truffles[Truffles bounded agents]
-  Truffles --> Model[OpenAI or bank-hosted compatible model]
+  Truffles --> Model[Claude or bank-hosted compatible model]
   API --> Speech[Truffles speech adapter]
   Speech --> STT[Configured speech service]
 ```

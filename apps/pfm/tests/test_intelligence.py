@@ -1,5 +1,6 @@
 import ast
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -69,6 +70,7 @@ def test_app_never_imports_provider_or_orchestration_sdk_directly():
         "langchain_core",
         "langgraph",
         "langchain_openai",
+        "langchain_anthropic",
     }
     for file in root.rglob("*.py"):
         for node in ast.walk(ast.parse(file.read_text())):
@@ -85,3 +87,29 @@ def test_small_model_string_null_regression():
     )
     result, mode = ai.intent("cash surplus", "2026-10")
     assert mode == "truffles" and result.category is None and result.month is None
+
+
+def test_default_claude_model_gets_no_sampling_or_small_token_cap(monkeypatch):
+    monkeypatch.setenv("LANGCHAIN_OPENAI_TCP_KEEPALIVE", "0")  # no socket probe in offline tests
+    native = Intelligence(Settings(api_key="test-key-not-a-credential")).router.model
+    assert native.model == "claude-sonnet-5-5"
+    assert native.temperature is None and native.max_tokens == 16000
+    assert native.output_config == {"effort": "low"}
+    other = Intelligence(Settings(model="openai:served-model", api_key="test")).router.model
+    assert other.temperature == 0 and other.max_tokens == 180
+
+
+def test_model_key_falls_back_to_the_configured_providers_own_key(monkeypatch):
+    for name in [key for key in os.environ if key.startswith("PFM_")]:
+        monkeypatch.delenv(name)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "anthropic-test")
+    monkeypatch.setenv("OPENAI_API_KEY", "openai-test")
+    settings = Settings.from_env()
+    assert settings.model == "anthropic:claude-sonnet-5-5"
+    assert settings.api_key == "anthropic-test" and settings.audio_api_key == "openai-test"
+    monkeypatch.setenv("PFM_MODEL", "openai:served-model")
+    assert Settings.from_env().api_key == "openai-test"
+    monkeypatch.setenv("PFM_MODEL", "groq:llama-3.3-70b-versatile")
+    assert Settings.from_env().api_key is None
+    monkeypatch.setenv("PFM_MODEL_API_KEY", "explicit")
+    assert Settings.from_env().api_key == "explicit"

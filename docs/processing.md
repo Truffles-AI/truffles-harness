@@ -237,7 +237,7 @@ correct code for the selected engine. The output metadata identifies the source,
 from truffles import agent, processing_tools
 
 bot = agent(
-    "openai:gpt-4.1-mini",
+    "anthropic:claude-sonnet-5-5",
     tools=processing_tools("./uploads"),
 )
 answer = bot.run("Read invoice.pdf and summarise its contents.")

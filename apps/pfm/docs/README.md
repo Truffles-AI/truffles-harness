@@ -6,7 +6,7 @@ A runnable reference implementation for an Indian banking RFP, built on **Truffl
 - English/Hindi chat → Truffles intent agent → exact deterministic financial answer.
 - Audio question → Truffles speech transcription → same PFM flow → optional AI voice reply.
 - Customer-controlled budgets, savings goals, category corrections and consent.
-- OpenAI today; an OpenAI-compatible self-hosted chat model by configuration.
+- Claude Sonnet 5.5 by default; an OpenAI-compatible self-hosted chat model by configuration.
 
 **Status:** working synthetic-data reference, not a certified or approved banking deployment.
 The controls implemented here are useful integration foundations. The bank must complete
@@ -23,10 +23,12 @@ uv run --project apps/pfm truffles-pfm
 ```
 
 Open <http://127.0.0.1:8765>. Without a key, the UI explicitly identifies local fallback mode.
-For live OpenAI inference, export a key from your secret manager or terminal environment:
+For live Claude inference, export a key from your secret manager or terminal environment.
+Speech stays on OpenAI, so voice also needs `OPENAI_API_KEY`:
 
 ```sh
-export OPENAI_API_KEY='YOUR_KEY'
+export ANTHROPIC_API_KEY='YOUR_KEY'
+export OPENAI_API_KEY='YOUR_SPEECH_KEY'  # voice only
 export PFM_AUDIO_ENABLED=1
 uv run --project apps/pfm truffles-pfm
 ```
@@ -38,7 +40,7 @@ The app is loopback-only by default. It is not published on the internet.
 If you use the existing root virtual environment:
 
 ```sh
-uv pip install --python .venv/bin/python -e '.[openai,audio]' -e apps/pfm
+uv pip install --python .venv/bin/python -e '.[anthropic,openai,audio]' -e apps/pfm
 .venv/bin/python -m truffles_pfm
 ```
 

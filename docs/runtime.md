@@ -7,7 +7,7 @@ import asyncio
 from truffles import agent
 
 async def main():
-    bot = agent("openai:gpt-4.1-mini")
+    bot = agent("anthropic:claude-sonnet-5-5")
     result = await bot.arun("Hello")
     print(result.text)
 
@@ -23,7 +23,7 @@ function already running in a worker thread. Set native client/tool timeouts.
 
 ```python
 from truffles import agent
-bot = agent("openai:gpt-4.1-mini")
+bot = agent("anthropic:claude-sonnet-5-5")
 for event in bot.stream("Explain RAG", stream_mode="updates"):
     print(event)
 ```
@@ -58,7 +58,7 @@ can retain batch failures as results when that matches application policy.
 
 ```python
 from truffles import agent
-bot = agent("openai:gpt-4.1-mini", memory=True)
+bot = agent("anthropic:claude-sonnet-5-5", memory=True)
 bot.run("My name is Ada", thread_id="conversation-1")
 result = bot.run("What is my name?", thread_id="conversation-1")
 ```
@@ -89,7 +89,7 @@ def update_record(record_id: str) -> str:
     """Update a record in an example application."""
     return f"Updated {record_id}"
 
-bot = agent("openai:gpt-4.1-mini", tools=[update_record], memory=True,
+bot = agent("anthropic:claude-sonnet-5-5", tools=[update_record], memory=True,
             middleware=[HumanInTheLoopMiddleware(interrupt_on={"update_record": True})])
 result = bot.run("Update record 123", thread_id="review-1")
 if result.interrupted:

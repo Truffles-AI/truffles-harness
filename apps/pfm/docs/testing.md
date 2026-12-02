@@ -22,7 +22,7 @@ uv run --project apps/pfm pytest apps/pfm/tests --cov=truffles_pfm
 
 The root pytest configuration disables network sockets. The provider SDKs use strict stubbed
 HTTP transports for contract tests; no real credentials are needed. PFM tests inject Truffles'
-scripted chat model or an explicit application port stub. They never silently contact OpenAI.
+scripted chat model or an explicit application port stub. They never silently contact a provider.
 
 Current combined result: **183 tests passed**, with combined statement/branch coverage rounded
 to **96%**. Full logs: [test-results.txt](../artifacts/test-results.txt). One existing upstream

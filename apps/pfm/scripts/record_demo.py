@@ -25,7 +25,7 @@ SCENES = [
     ),
     (
         "Chat grounded in ledger facts",
-        "Ask for a monthly summary. Truffles interprets the question with OpenAI, "
+        "Ask for a monthly summary. Truffles interprets the question with Claude, "
         "while ordinary application code calculates every financial amount from "
         "the ledger.",
     ),
@@ -150,7 +150,7 @@ with sync_playwright() as playwright:
 
     page.goto(BASE)
     expect(page.locator("#income")).to_contain_text("95,000")
-    expect(page.locator("#model-state")).to_contain_text("gpt-4.1-mini")
+    expect(page.locator("#model-state")).to_contain_text("claude-sonnet-5-5")
     step = chapter(0)
     page.screenshot(path=str(OUT / "demo-overview.png"), full_page=True)
     finish(0, step)

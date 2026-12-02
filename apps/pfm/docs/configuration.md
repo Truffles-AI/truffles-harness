@@ -5,8 +5,8 @@
 | `PFM_MODE` | `demo`; use `bank` to disable demo identity issuance and synthetic seeding |
 | `PFM_DATABASE` | `.pfm/pfm.sqlite3`; local reference store |
 | `PFM_PORT` | `8765`; launcher binds to 127.0.0.1 |
-| `PFM_MODEL` | `openai:gpt-4.1-mini` |
-| `PFM_MODEL_API_KEY` | Explicit model secret; otherwise `OPENAI_API_KEY` |
+| `PFM_MODEL` | `anthropic:claude-sonnet-5-5` |
+| `PFM_MODEL_API_KEY` | Explicit model secret; otherwise the provider's own key: `ANTHROPIC_API_KEY`, or `OPENAI_API_KEY` for an `openai:` model |
 | `PFM_MODEL_BASE_URL` | Native provider default; explicit compatible URL for self-hosting |
 | `PFM_MODEL_TIMEOUT` | `12` seconds, allowed range 1–60; SDK retries disabled |
 | `PFM_AUDIO_ENABLED` | `1` to enable speech; disabled by default |

@@ -106,6 +106,8 @@ async def test_anthropic_tool_roundtrip(respx_mock, async_mode):
         assert body["system"] == "Calculate carefully."
         assert body["max_tokens"] == 128
         assert body["tools"][0]["input_schema"]["properties"]["a"]["type"] == "integer"
+        # Claude Sonnet 5.5 rejects sampling parameters and forced tool choice.
+        assert not {"temperature", "top_p", "top_k", "tool_choice"} & body.keys()
         tool_call = len(requests) == 1
         return httpx.Response(
             200,
@@ -113,7 +115,7 @@ async def test_anthropic_tool_roundtrip(respx_mock, async_mode):
                 "id": "msg_test",
                 "type": "message",
                 "role": "assistant",
-                "model": "claude-sonnet-4-6",
+                "model": "claude-sonnet-5-5",
                 "content": [
                     {"type": "tool_use", "id": "toolu_1", "name": "add", "input": {"a": 2, "b": 3}}
                 ]
@@ -127,7 +129,7 @@ async def test_anthropic_tool_roundtrip(respx_mock, async_mode):
 
     respx_mock.post("https://api.anthropic.com/v1/messages").mock(side_effect=respond)
     bot = agent(
-        "anthropic:claude-sonnet-4-6",
+        "anthropic:claude-sonnet-5-5",
         tools=[add],
         instructions="Calculate carefully.",
         model_options={"max_tokens": 128, "max_retries": 0},

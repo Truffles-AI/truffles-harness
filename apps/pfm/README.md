@@ -13,7 +13,7 @@ uv sync --project apps/pfm --locked
 uv run --project apps/pfm truffles-pfm
 ```
 
-Open http://127.0.0.1:8765. Set `OPENAI_API_KEY` to enable live inference and
-`PFM_AUDIO_ENABLED=1` for voice. Without a key, the UI labels its local fallback.
+Open http://127.0.0.1:8765. Set `ANTHROPIC_API_KEY` to enable live inference. Voice needs
+`PFM_AUDIO_ENABLED=1` and `OPENAI_API_KEY`. Without a key, the UI labels its local fallback.
 
 [Watch the demo](artifacts/truffles-pfm-demo.mp4).
